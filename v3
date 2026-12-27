@@ -4,51 +4,34 @@ mode: rule
 log-level: info
 external-controller: 127.0.0.1:9090
 proxies:
-- name: l2
-  type: vless
-  server: api.xi-han.top
-  port: 443
-  uuid: a7a8a878-873e-4bbe-a5b0-3f6643ecf889
-  udp: true
-  tls: true
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /a7a8a878-873e-4bbe-a5b0-3f6643ecf889
-    headers:
-      Host: api.xi-han.top
-- name: l3
+- name: US-vless-xhttp
   type: vless
   server: 64.204.27.214
-  port: 443
-  uuid: 1553a163-042c-4ba4-9b12-e1246d07bd03
+  port: 33350
+  uuid: 1ef00e7e-1e7a-482b-ad16-ee2987200f34
   udp: true
   tls: true
   skip-cert-verify: false
-  flow: xtls-rprx-vision
-  servername: aws.amazon.com
+  servername: www.ua.edu
   client-fingerprint: chrome
   reality-opts:
-    public-key: IRUsCuOdH6iAj-4i8rnWVlv7LPtSy5YeY5wJszapBUI
-    short-id: ''
-  network: tcp
+    public-key: 3n2uj2799rPwtc7eOx_lGUSLcYldpSFoC3DOK_FysVs
+    short-id: 79051f4cc0f59f56
+  network: xhttp
 proxy-groups:
 - name: 🚀 节点选择
   type: select
   proxies:
   - ♻️ 自动选择
   - DIRECT
-  - l2
-  - l3
+  - US-vless-xhttp
 - name: ♻️ 自动选择
   type: url-test
   url: http://www.gstatic.com/generate_204
   interval: 300
   tolerance: 50
   proxies:
-  - l2
-  - l3
+  - US-vless-xhttp
 rules:
 - GEOIP,CN,DIRECT
 - MATCH,🚀 节点选择
